@@ -56,7 +56,7 @@ button:focus-visible{outline:3px solid #fff;outline-offset:2px}
 <button id="br" aria-label="右へ">▶</button>
 </div>
 </div></div>
-<p class="help">← → / A D で移動、スペースで発射、P で一時停止、M で BGM オン・オフ</p>
+<p class="help">← → / A D で移動、スペースで発射、P で一時停止、Enter でスタート・もう一度、M で BGM オン・オフ</p>
 <script>
 {
 const $=i=>document.getElementById(i);
@@ -221,7 +221,7 @@ loop();
 
 // ===== 入力 =====
 const K={ArrowLeft:'l',KeyA:'l',ArrowRight:'r',KeyD:'r'};
-addEventListener('keydown',e=>{if(K[e.code]){keys[K[e.code]]=1;e.preventDefault()}
+addEventListener('keydown',e=>{if(K[e.code]){keys[K[e.code]]=1;e.preventDefault()}if((e.code==='Enter'||e.code==='NumpadEnter')&&!(e.target&&e.target.tagName==='BUTTON')){if(state==='pause'){e.preventDefault();resume()}else if(state!=='play'){e.preventDefault();start()}}
 if(e.code==='Space'){e.preventDefault();if(state==='play')fire();else if(state==='pause')resume();else start()}
 if(e.code==='KeyP'){if(state==='play')pause();else if(state==='pause')resume()}
 if(e.code==='KeyM')toggleBgm()});
